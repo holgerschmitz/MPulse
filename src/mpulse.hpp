@@ -18,8 +18,8 @@
 #include <boost/enable_shared_from_this.hpp>
 
 
-class FieldSolver;
-class EMFields;
+// class FieldSolver;
+// class EMFields;
 
 /**
  * Base MPulse simulation class
@@ -34,8 +34,8 @@ class EMFields;
  *   #EMField is specified it will be created automatically.
  */
 class MPulse : public schnek::Block,
-               public schnek::BlockContainer<FieldSolver>,
-               public schnek::BlockContainer<EMFields>,
+              //  public schnek::BlockContainer<FieldSolver>,
+              //  public schnek::BlockContainer<EMFields>,
                public boost::enable_shared_from_this<MPulse>,
                public SimulationContext,
                public SimulationTaskRunner

@@ -35,6 +35,9 @@
 .settings
 .vscode
 
+# Build folder
+build/
+
 # Simulation Ouput
 *.h5
 *.vtk
