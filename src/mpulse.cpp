@@ -6,7 +6,7 @@
  */
 
 #include "mpulse.hpp"
-// #include "diagnostic.hpp"
+#include "diagnostic.hpp"
 // #include "fdtd_kerr.hpp"
 // // include "fdtd_plrc.hpp"
 // #include "mpiionization.hpp"
@@ -127,7 +127,7 @@ int main (int argc, char** argv) {
 //     blocks("FDTD_KerrAverage").setClass<FDTD_KerrAverage>();
 //     // blocks("FDTD_PLRC").setClass<FDTD_PLRCLin>();
 //     // blocks("FDTD_PLRC_Nonlinear").setClass<FDTD_PLRCNonlin>();
-//     blocks("FieldDiag").setClass<MPulseFieldDiagnostic>();
+    blocks("FieldDiag").setClass<MPulseFieldDiagnostic>();
 //     blocks("GridDiag").setClass<MPulseGridDiagnostic>();
 //     blocks("SliceDiag").setClass<SliceDiagnostic>();
 //     blocks("CPMLBorder").setClass<CPMLBorder>();
@@ -145,12 +145,14 @@ int main (int argc, char** argv) {
 //     blocks("MPIIonization").setClass<MPIIonization>();
 //     blocks("FieldIonization").setClass<FieldIonization>();
 
-    blocks("mpulse").addChildren("EMFields");
+    blocks("mpulse").addChildren("EMFields")
 //         ("FDTD_Plain")("FDTD_Kerr")("FDTD_KerrAverage")("FDTD_PLRC")("FDTD_PLRC_Nonlinear")
-//         ("FieldDiag")("GridDiag")("SliceDiag")
+        ("FieldDiag")
+//         ("GridDiag")("SliceDiag")
 //         ("PlasmaDensity")("NeutralDensity")
 //         ("ignore_initial_time_stagger")
 //         ("MPIIonization")("FieldIonization");
+;
 
 //     blocks("FDTD_Plain").addChildren("CPMLBorder")
 //         ("PlasmaCurrent")

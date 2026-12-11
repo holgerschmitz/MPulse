@@ -11,11 +11,11 @@
 #include "mpulse.hpp"
 
 #include "../huerto/diagnostic/field_diagnostic.hpp"
-#include "../huerto/diagnostic/slice_diagnostic.hpp"
+// #include "../huerto/diagnostic/slice_diagnostic.hpp"
 
-typedef FieldDiagnostic<Field, schnek::DeltaTimeDiagnostic> MPulseFieldDiagnostic;
-typedef FieldDiagnostic<Grid, schnek::DeltaTimeDiagnostic> MPulseGridDiagnostic;
-typedef GridSliceDiagnostic<Grid, schnek::IntervalDiagnostic> SliceDiagnostic;
+typedef FieldDiagnostic<Field, DefaultDecomposition, schnek::DeltaTimeDiagnostic> MPulseFieldDiagnostic;
+typedef FieldDiagnostic<Grid, DefaultDecomposition, schnek::DeltaTimeDiagnostic> MPulseGridDiagnostic;
+// typedef GridSliceDiagnostic<Grid, schnek::IntervalDiagnostic> SliceDiagnostic;
 
 
 #endif /* SRC_DIAGNOSTIC_HPP_ */

@@ -45,40 +45,40 @@ EMFields {
 // FDTD_Plain {
 // }
 
-// float outDt = 10*dt;
+float outDt = 10*dt;
 
-// FieldDiag Ex {
-//   file = "Ex_#t.h5";
-//   field = "Ex";
-//   deltaTime = outDt;
-// }
+FieldDiag Ex {
+  file = "Ex_#t.h5";
+  field = "Ex";
+  deltaTime = outDt;
+}
 
-// FieldDiag Ey {
-//   file = "Ey_#t.h5";
-//   field = "Ey";
-//   deltaTime = outDt;
-// }
+FieldDiag Ey {
+  file = "Ey_#t.h5";
+  field = "Ey";
+  deltaTime = outDt;
+}
 
-// FieldDiag Ez {
-//   file = "Ez_#t.h5";
-//   field = "Ez";
-//   deltaTime = outDt;
-// }
+FieldDiag Ez {
+  file = "Ez_#t.h5";
+  field = "Ez";
+  deltaTime = outDt;
+}
 
-// FieldDiag Bx {
-//   file = "Bx_#t.h5";
-//   field = "Bx";
-//   deltaTime = outDt;
-// }
+FieldDiag Bx {
+  file = "Bx_#t.h5";
+  field = "Bx";
+  deltaTime = outDt;
+}
 
-// FieldDiag By {
-//   file = "By_#t.h5";
-//   field = "By";
-//   deltaTime = outDt;
-// }
+FieldDiag By {
+  file = "By_#t.h5";
+  field = "By";
+  deltaTime = outDt;
+}
 
-// FieldDiag Bz {
-//   file = "Bz_#t.h5";
-//   field = "Bz";
-//   deltaTime = outDt;
-// }
+FieldDiag Bz {
+  file = "Bz_#t.h5";
+  field = "Bz";
+  deltaTime = outDt;
+}
