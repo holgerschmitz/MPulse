@@ -15,7 +15,7 @@
 // #include "plasmacurrent.hpp"
 // #include "plasmadensity.hpp"
 
-// #include "../huerto/electromagnetics/em_fields.hpp"
+#include "../huerto/electromagnetics/em_fields.hpp"
 // #include "../huerto/electromagnetics/fieldsolver.hpp"
 // #include "../huerto/electromagnetics/fdtd/fdtd_plain.hpp"
 // #include "../huerto/electromagnetics/source/plane_wave.hpp"
@@ -41,7 +41,9 @@
 #include <unistd.h>
 
 MPulse::MPulse()
-{}
+{
+    decomposition = std::make_shared<DefaultDecomposition>();
+}
 
 void MPulse::initParameters(schnek::BlockParameters &parameters) {
   SimulationContext::initParameters(parameters);
@@ -57,7 +59,6 @@ void MPulse::initParameters(schnek::BlockParameters &parameters) {
 void MPulse::init() {
   globalMax = gridSize - 1UL;
 
-  decomposition = std::make_shared<schnek::MpiCartesianDomainDecomposition<DIMENSION>>();
   decomposition->setGlobalDomain({{0.0}, size});
   decomposition->setGlobalRange({{0UL}, gridSize});
   decomposition->init();
@@ -120,7 +121,7 @@ int main (int argc, char** argv) {
     schnek::BlockClasses blocks;
 
     blocks.registerBlock("mpulse").setClass<MPulse>();
-//     blocks("EMFields").setClass<EMFields>();
+    blocks("EMFields").setClass<EMFields>();
 //     blocks("FDTD_Plain").setClass<FDTD_Plain>();
 //     blocks("FDTD_Kerr").setClass<FDTD_Kerr>();
 //     blocks("FDTD_KerrAverage").setClass<FDTD_KerrAverage>();
@@ -144,7 +145,7 @@ int main (int argc, char** argv) {
 //     blocks("MPIIonization").setClass<MPIIonization>();
 //     blocks("FieldIonization").setClass<FieldIonization>();
 
-//     blocks("mpulse").addChildren("EMFields")
+    blocks("mpulse").addChildren("EMFields");
 //         ("FDTD_Plain")("FDTD_Kerr")("FDTD_KerrAverage")("FDTD_PLRC")("FDTD_PLRC_Nonlinear")
 //         ("FieldDiag")("GridDiag")("SliceDiag")
 //         ("PlasmaDensity")("NeutralDensity")

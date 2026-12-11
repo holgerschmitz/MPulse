@@ -27,6 +27,7 @@ set(CMAKE_CXX_FLAGS_RELEASE "-O3")
 # add the executable
 add_executable(mpulse
     src/mpulse.cpp
+    huerto/electromagnetics/em_fields.cpp
     huerto/maths/random.cpp
     huerto/maths/functions/core.cpp
     huerto/simulation/task.cpp
@@ -84,6 +85,7 @@ if(Kokkos_FOUND)
 
     set_source_files_properties(
       src/mpulse.cpp
+      huerto/electromagnetics/em_fields.cpp
       PROPERTIES LANGUAGE ${Kokkos_COMPILE_LANGUAGE}
     )
   endif()
